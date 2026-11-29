@@ -24,11 +24,11 @@ function Brand({ light = false }) {
           Class 17
         </span>
         <span
-          className={`mt-1 block text-[10px] font-medium uppercase tracking-[0.35em] ${
-            light ? 'text-gold-400' : 'text-gold-600'
+          className={`mt-1 block text-[10px] font-medium uppercase tracking-[0.28em] ${
+            light ? 'text-gold-300' : 'text-signal'
           }`}
         >
-          Events
+          Marketing
         </span>
       </span>
     </Link>
@@ -75,11 +75,11 @@ export default function PublicLayout({ children }) {
                   `relative px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-4 ${
                     isActive
                       ? overPhoto
-                        ? 'text-gold-300'
-                        : 'text-gold-700'
+                        ? 'text-white'
+                        : 'text-ink-950'
                       : overPhoto
-                        ? 'text-white/85 hover:text-white'
-                        : 'text-zinc-700 hover:text-ink-950'
+                        ? 'text-white/80 hover:text-white'
+                        : 'text-zinc-600 hover:text-ink-950'
                   }`
                 }
               >
@@ -87,7 +87,7 @@ export default function PublicLayout({ children }) {
                   <>
                     {link.label}
                     <span
-                      className={`absolute inset-x-4 -bottom-0.5 h-px bg-gold-400 transition-transform duration-300 ${
+                      className={`absolute inset-x-4 -bottom-0.5 h-0.5 bg-signal transition-transform duration-300 ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -130,7 +130,7 @@ export default function PublicLayout({ children }) {
                   end={link.path === '/'}
                   className={({ isActive }) =>
                     `border-b border-zinc-100 py-4 font-display text-2xl ${
-                      isActive ? 'text-gold-700' : 'text-ink-950'
+                      isActive ? 'text-signal' : 'text-ink-950'
                     }`
                   }
                 >
@@ -156,8 +156,8 @@ export default function PublicLayout({ children }) {
               Ideas that speak louder than words.
             </p>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-500">
-              A pan-India marketing and advertising company delivering brand activations, school programs, sports
-              engagement and on-ground events.
+              Pan-India advertising and on-ground marketing for printers, projectors, school programs, dealer meets
+              and cricket activations.
             </p>
           </div>
 
@@ -166,7 +166,7 @@ export default function PublicLayout({ children }) {
             <ul className="space-y-3 text-sm">
               {navLinks.slice(1).map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-zinc-300 transition hover:text-gold-300">
+                  <Link to={link.path} className="text-zinc-300 transition hover:text-white">
                     {link.label}
                   </Link>
                 </li>
@@ -178,13 +178,13 @@ export default function PublicLayout({ children }) {
             <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500">Company</h4>
             <ul className="space-y-3 text-sm">
               <li>
-                <Link to="/founder" className="text-zinc-300 transition hover:text-gold-300">Founder</Link>
+                <Link to="/founder" className="text-zinc-300 transition hover:text-white">Founder</Link>
               </li>
               <li>
-                <Link to="/careers" className="text-zinc-300 transition hover:text-gold-300">Internships</Link>
+                <Link to="/careers" className="text-zinc-300 transition hover:text-white">Internships</Link>
               </li>
               <li>
-                <Link to="/contact" className="text-zinc-300 transition hover:text-gold-300">Contact</Link>
+                <Link to="/contact" className="text-zinc-300 transition hover:text-white">Contact</Link>
               </li>
             </ul>
           </div>
@@ -193,8 +193,8 @@ export default function PublicLayout({ children }) {
             <h4 className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500">Get in touch</h4>
             <ul className="space-y-4 text-sm">
               <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 text-zinc-300 transition hover:text-gold-300">
-                  <Icon name="mail" className="h-4 w-4 text-gold-400" />
+                <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-3 text-zinc-300 transition hover:text-white">
+                  <Icon name="mail" className="h-4 w-4 text-signal" />
                   {CONTACT_EMAIL}
                 </a>
               </li>
@@ -203,9 +203,9 @@ export default function PublicLayout({ children }) {
                   href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-zinc-300 transition hover:text-gold-300"
+                  className="flex items-center gap-3 text-zinc-300 transition hover:text-white"
                 >
-                  <Icon name="phone" className="h-4 w-4 text-gold-400" />
+                  <Icon name="phone" className="h-4 w-4 text-signal" />
                   +91 91495 59393 (WhatsApp)
                 </a>
               </li>

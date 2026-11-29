@@ -9,25 +9,26 @@ export const whatsappLink = (text = '') =>
 
 export function PageHero({ eyebrow, title, subtitle, image, children }) {
   return (
-    <section className="relative overflow-hidden border-b border-zinc-200 bg-paper-50 pb-12 pt-28 sm:pb-16 sm:pt-32 md:pb-20 md:pt-36">
+    <section className="relative overflow-hidden border-b border-zinc-200 bg-ink-950 pb-12 pt-28 text-white sm:pb-16 sm:pt-32 md:pb-20 md:pt-36">
       {image ? (
         <img
           src={image}
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-[0.08] grayscale"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
         />
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-paper-50/80 to-paper-50" />
-      <div className="absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-gold-300/25 blur-[120px]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/90 to-ink-950/55" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/40" />
+      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-signal via-gold-400 to-transparent" />
 
-      <div className="container-x relative">
+      <div className="container-x on-dark relative">
         <div className="max-w-3xl animate-fade-up">
           {eyebrow ? <p className="eyebrow mb-6">{eyebrow}</p> : null}
-          <h1 className="font-display text-3xl font-semibold leading-[1.08] text-ink-950 sm:text-4xl md:text-5xl">
+          <h1 className="font-display text-3xl font-semibold leading-[1.05] text-white sm:text-4xl md:text-5xl lg:text-6xl">
             {title}
           </h1>
-          {subtitle ? <p className="mt-6 text-base leading-relaxed text-zinc-600 md:text-lg">{subtitle}</p> : null}
+          {subtitle ? <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">{subtitle}</p> : null}
           {children ? <div className="mt-8">{children}</div> : null}
         </div>
       </div>
@@ -84,7 +85,7 @@ export function Lightbox({ src, caption, onClose }) {
         type="button"
         onClick={onClose}
         aria-label="Close image"
-        className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-2xl text-white transition hover:border-gold-400 hover:text-gold-300"
+        className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-md border border-white/20 text-2xl text-white transition hover:border-signal hover:text-signal"
       >
         ×
       </button>
@@ -92,7 +93,7 @@ export function Lightbox({ src, caption, onClose }) {
         <img
           src={src}
           alt={caption || 'Full size view'}
-          className="max-h-[82vh] max-w-full rounded-xl object-contain shadow-2xl"
+          className="max-h-[82vh] max-w-full rounded-lg object-contain shadow-2xl"
           onError={(e) => {
             e.currentTarget.src = '/placeholder-image.svg'
           }}
@@ -104,24 +105,26 @@ export function Lightbox({ src, caption, onClose }) {
 }
 
 export function CtaBand({
-  title = 'Have a campaign in mind?',
-  subtitle = 'Tell us the brand, the audience and the cities. We will come back with a plan, timelines and costs.',
+  title = 'Ready to put your brand on the ground?',
+  subtitle = 'Tell us the product, cities and timeline. Class 17 will come back with a campaign plan.',
 }) {
   return (
-    <section className="bg-white py-14 md:py-20">
-      <div className="container-x">
-        <div className="on-dark relative overflow-hidden rounded-3xl border border-gold-400/25 bg-gradient-to-br from-ink-850 via-ink-900 to-ink-950 px-6 py-14 text-center md:px-16 md:py-20">
-          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold-500/15 blur-[100px]" />
-          <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-gold-500/10 blur-[100px]" />
-          <div className="relative">
-            <p className="eyebrow mb-6 justify-center">Let&apos;s work together</p>
-            <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
-              {title}
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-zinc-400">{subtitle}</p>
-            <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+    <section className="bg-ink-950 py-16 md:py-24">
+      <div className="container-x on-dark">
+        <div className="relative overflow-hidden border border-white/10 bg-ink-900 px-6 py-14 md:px-14 md:py-20">
+          <div className="absolute left-0 top-0 h-full w-1.5 bg-signal" />
+          <div className="agency-stripe absolute inset-0 opacity-40" />
+          <div className="relative grid gap-10 lg:grid-cols-[1.4fr_auto] lg:items-end">
+            <div>
+              <p className="eyebrow mb-6">Brief us</p>
+              <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight text-white md:text-5xl">
+                {title}
+              </h2>
+              <p className="mt-5 max-w-xl text-zinc-400">{subtitle}</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link to="/contact" className="btn-gold">
-                Start a conversation
+                Start a campaign
               </Link>
               <a
                 href={whatsappLink('Hello Class 17, I would like to discuss a campaign.')}
@@ -129,7 +132,7 @@ export function CtaBand({
                 rel="noopener noreferrer"
                 className="btn-outline"
               >
-                Chat on WhatsApp
+                WhatsApp Class 17
               </a>
             </div>
           </div>
@@ -153,12 +156,15 @@ const iconPaths = {
   pin: 'M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11zm0-8a3 3 0 100-6 3 3 0 000 6z',
   arrow: 'M5 12h14m-6-6l6 6-6 6',
   check: 'M5 13l4 4L19 7',
+  printer: 'M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v7H6v-7z',
+  projector: 'M5 7h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2V9a2 2 0 012-2zm3 12h8M12 5V3',
+  cricket: 'M4 20l8-8 2 2-8 8H4v-2zm11-11l3-3 2 2-3 3-2-2zM14 4l6 6',
 }
 
 export function Icon({ name, className = 'h-5 w-5' }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" d={iconPaths[name]} />
+      <path strokeLinecap="round" strokeLinejoin="round" d={iconPaths[name] || iconPaths.sparkle} />
     </svg>
   )
 }

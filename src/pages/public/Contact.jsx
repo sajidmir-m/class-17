@@ -70,7 +70,7 @@ export default function Contact() {
             {channels.map((c) => {
               const body = (
                 <>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold-400/40 text-gold-600">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center border border-ink-950/15 text-signal">
                     <Icon name={c.icon} className="h-5 w-5" />
                   </span>
                   <span>

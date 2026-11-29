@@ -7,22 +7,22 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Outfit', 'system-ui', 'sans-serif'],
         display: ['"Playfair Display"', 'Georgia', 'serif'],
       },
       colors: {
         ink: {
-          950: '#08080a',
-          900: '#0e0e11',
-          850: '#131317',
-          800: '#18181d',
-          700: '#232329',
-          600: '#2e2e36',
+          950: '#0a0a0b',
+          900: '#121214',
+          850: '#18181b',
+          800: '#1f1f23',
+          700: '#2a2a30',
+          600: '#3a3a42',
         },
         paper: {
-          50: '#fbfaf7',
-          100: '#f5f3ee',
-          200: '#ebe7de',
+          50: '#f7f6f3',
+          100: '#efeee9',
+          200: '#e2e0d8',
         },
         gold: {
           100: '#faf3dc',
@@ -32,6 +32,11 @@ export default {
           500: '#c9a03f',
           600: '#a8832f',
           700: '#7f6223',
+        },
+        signal: {
+          DEFAULT: '#e10600',
+          soft: '#ffeceb',
+          dark: '#b10500',
         },
       },
       keyframes: {

@@ -111,7 +111,7 @@ export default function Portfolio() {
               type="button"
               onClick={() => setActiveTab(key)}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition sm:px-5 ${
-                activeTab === key ? 'bg-gold-400 text-ink-950' : 'text-zinc-600 hover:text-ink-950'
+                activeTab === key ? 'bg-ink-950 text-white' : 'text-zinc-600 hover:text-ink-950'
               }`}
             >
               {label}

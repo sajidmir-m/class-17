@@ -69,7 +69,7 @@ export default function HeroShowcase() {
       <div className="container-x relative flex w-full flex-col justify-end pb-8 pt-24 sm:pb-10 sm:pt-28 md:pb-12 md:pt-32">
         <div className="max-w-3xl">
           <p className="eyebrow mb-4 animate-fade-up sm:mb-6">
-            Class 17<span className="hidden sm:inline"> · Marketing &amp; Advertising</span>
+            Class 17<span className="hidden sm:inline"> · Advertising &amp; Marketing</span>
           </p>
           <h1 className="font-display text-[2.05rem] font-semibold leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.15rem]">
             <span className="block animate-fade-up [animation-delay:120ms]">Ideas that speak</span>
