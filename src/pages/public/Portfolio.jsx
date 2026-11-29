@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../../lib/supabaseClient'
 import PublicLayout from '../../components/PublicLayout'
+import KolkataBusinessLog from '../../components/KolkataBusinessLog'
 import { Chip, CtaBand, Icon, Lightbox, PageHero } from '../../components/ui'
 import { toSrc } from '../../data/activities'
 
@@ -96,19 +97,20 @@ export default function Portfolio() {
             A portfolio built <em className="text-gradient font-medium italic">district</em> by district.
           </>
         }
-        subtitle="A curated view of state activations, face-to-face engagement and high-impact brand experiences."
+        subtitle="State activations, events and company-by-company business visits across India."
         image="/Photos/EPSON FOR HEALTHCARE/Delhi- July 2024/Picture1.jpg"
       >
-        <div className="inline-flex rounded-full border border-zinc-200 bg-white/90 p-1">
+        <div className="inline-flex max-w-full flex-wrap rounded-full border border-zinc-200 bg-white/90 p-1">
           {[
             ['state-works', 'State activations'],
+            ['business-visits', 'Company visits'],
             ['events', 'Events'],
           ].map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setActiveTab(key)}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition sm:px-5 ${
                 activeTab === key ? 'bg-gold-400 text-ink-950' : 'text-zinc-600 hover:text-ink-950'
               }`}
             >
@@ -182,6 +184,8 @@ export default function Portfolio() {
               ) : null}
             </>
           )}
+
+          {activeTab === 'business-visits' && <KolkataBusinessLog />}
 
           {activeTab === 'events' &&
             (events.length > 0 ? (
