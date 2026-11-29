@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabaseClient'
 import PublicLayout from '../../components/PublicLayout'
+import KolkataBusinessLog from '../../components/KolkataBusinessLog'
 import { Chip, CtaBand, Icon, Lightbox, PageHero } from '../../components/ui'
 import { toSrc } from '../../data/activities'
 
@@ -357,6 +358,8 @@ export default function StateWorkPage() {
               <div className="h-80 animate-pulse rounded-2xl bg-paper-50" />
             </div>
           )}
+
+          {slug === 'west-bengal' && <KolkataBusinessLog />}
 
           {!loading && error && (
             <div className="mx-auto max-w-3xl whitespace-pre-line rounded-2xl border border-red-500/30 bg-red-500/10 px-6 py-4 text-sm text-red-200">

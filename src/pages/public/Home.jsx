@@ -256,6 +256,18 @@ export default function Home() {
             }
           />
 
+          <Link
+            to="/states/west-bengal#kolkata-business"
+            className="card-interactive mb-8 flex flex-col gap-2 p-6 md:flex-row md:items-center md:justify-between"
+          >
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-700">West Bengal · Kolkata</p>
+              <h3 className="mt-2 text-2xl text-ink-950">Epson for Business company visits</h3>
+              <p className="mt-2 text-sm text-zinc-600">74 visits from 27 May 2024 to 26 June 2024, listed company by company.</p>
+            </div>
+            <span className="text-sm font-semibold text-gold-700">Open the list</span>
+          </Link>
+
           {stateWorks.length > 0 ? (
             <>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
